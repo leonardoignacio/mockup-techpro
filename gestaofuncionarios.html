@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IATechPro - Funcionários</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Correção da LOGO para o cabeçalho (40x40px) */
+
+        /* O container (logo-small) é quem define a borda, o tamanho e o corte */
+        .logo-small {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #00a8e8;
+            /* Borda azul */
+            border-radius: 50%;
+
+            /* Configurações para centralizar a imagem e cortar o excesso */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 168, 232, 0.1);
+            /* Cor de fundo opcional */
+            overflow: hidden;
+            /* **CRUCIAL:** Garante que a imagem não vaze */
+            padding: 2px;
+            /* Espaçamento interno */
+        }
+
+        /* A imagem dentro do container, ajustando-se ao espaço */
+        .header-logo-image {
+            /* Novo estilo para a imagem da logo */
+
+            width: 40px;
+            /* Mantém a largura do logo-small */
+            height: 40px;
+            /* Mantém a altura do logo-small */
+            border-radius: 50%;
+            /* Mantém o formato circular, se desejar */
+            object-fit: cover;
+            /* Garante que a imagem preencha o espaço sem distorcer */
+            border: 2px solid #00a8e8;
+            /* Mantém a borda (opcional) */
+            padding: 2px;
+            /* Espaçamento interno (opcional, para a borda aparecer melhor) */
+            background-color: #fff;
+            /* Fundo branco para logos transparentes (opcional) */
+        }
+
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand-name span {
+            color: #00a8e8;
+        }
+
+        .btn-back {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            color: #00a8e8;
+        }
+
+        .btn-novo {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-novo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 168, 232, 0.4);
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-item select,
+        .filter-item input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .filter-item select:focus,
+        .filter-item input:focus {
+            outline: none;
+            border-color: #00a8e8;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .func-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .func-card:hover {
+            transform: translateY(-5px);
+            border-color: #00a8e8;
+            box-shadow: 0 8px 25px rgba(0, 168, 232, 0.2);
+        }
+
+        .func-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .func-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .func-info {
+            flex: 1;
+            margin-left: 15px;
+        }
+
+        .func-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .func-cargo {
+            color: #00a8e8;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .func-especialidade {
+            color: #a0a0a0;
+            font-size: 12px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-ativo {
+            background: rgba(52, 199, 89, 0.2);
+            color: #34c759;
+            border: 1px solid #34c759;
+        }
+
+        .status-inativo {
+            background: rgba(255, 59, 48, 0.2);
+            color: #ff3b30;
+            border: 1px solid #ff3b30;
+        }
+
+        .func-details {
+            margin: 15px 0;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            color: #a0a0a0;
+        }
+
+        .detail-value {
+            font-weight: bold;
+        }
+
+        .func-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: rgba(0, 168, 232, 0.2);
+            color: #00a8e8;
+            border: 1px solid #00a8e8;
+        }
+
+        .btn-edit:hover {
+            background: rgba(0, 168, 232, 0.3);
+        }
+
+        .btn-delete {
+            background: rgba(255, 59, 48, 0.2);
+            color: #ff3b30;
+            border: 1px solid #ff3b30;
+        }
+
+        .btn-delete:hover {
+            background: rgba(255, 59, 48, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 100%);
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 700px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #00a8e8;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #00a8e8;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 5px 20px rgba(0, 168, 232, 0.4);
+        }
+
+        /* Estilo para personalizar o dropdown (lista de opções) */
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* Estilo da lista suspensa (para navegadores que permitem) */
+        select option {
+            background-color: #576a83;
+            /* Fundo escuro */
+            color: #fff;
+            /* Texto branco */
+        }
+
+        /* Corrige o fundo do menu aberto no Chrome/Edge */
+        select:focus option:checked,
+        select:focus option:hover {
+            background-color: #0077b6 !important;
+        }
+
+        /* (Opcional) Ícone de seta customizado */
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,<svg fill='white' height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 30px;
+        }
+    </style>
+</head>
+
+<script src="storage-manager.js"></script>
+
+
+<body>
+    <div class="header">
+        <div class="logo-header">
+            <img src="image/Logo2.jpg" alt="Logo IATechPro" class="header-logo-image">
+            <div class="brand-name">IATech<span>pro</span></div>
+        </div>
+        <a href="#" class="btn-back" onclick="goBack()">← Voltar ao Dashboard</a>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>👨‍🔧 Gestão de Funcionários</h1>
+            <button class="btn-novo" onclick="openModal()">+ Novo Funcionário</button>
+        </div>
+
+        <div class="filters">
+            <div class="filter-item">
+                <input type="text" placeholder="🔍 Buscar por nome ou CPF..." id="searchInput">
+            </div>
+            <div class="filter-item">
+                <select id="filterCargo">
+                    <option value="">Todos os Cargos</option>
+                    <option value="tecnico">Técnico</option>
+                    <option value="gerente">Gerente</option>
+                    <option value="atendente">Atendente</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <select id="filterStatus">
+                    <option value="">Todos os Status</option>
+                    <option value="ativo">Ativos</option>
+                    <option value="inativo">Inativos</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="func-card">
+                <div class="func-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="func-avatar">CS</div>
+                        <div class="func-info">
+                            <div class="func-name">Carlos Silva</div>
+                            <div class="func-cargo">Técnico em Informática</div>
+                            <div class="func-especialidade">Hardware e Redes</div>
+                        </div>
+                    </div>
+                    <span class="status-badge status-ativo">Ativo</span>
+                </div>
+                <div class="func-details">
+                    <div class="detail-row">
+                        <span class="detail-label">CPF:</span>
+                        <span class="detail-value">123.456.789-00</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">carlos@iatechpro.com</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Telefone:</span>
+                        <span class="detail-value">(17) 98765-4321</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Salário:</span>
+                        <span class="detail-value">R$ 3.500,00</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Admissão:</span>
+                        <span class="detail-value">15/03/2023</span>
+                    </div>
+                </div>
+                <div class="func-actions">
+                    <button class="btn-action btn-edit" onclick="editFuncionario(1)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteFuncionario(1)">🗑️ Excluir</button>
+                </div>
+            </div>
+
+            <div class="func-card">
+                <div class="func-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="func-avatar">AS</div>
+                        <div class="func-info">
+                            <div class="func-name">Ana Santos</div>
+                            <div class="func-cargo">Gerente de Suporte</div>
+                            <div class="func-especialidade">Gestão de Equipes</div>
+                        </div>
+                    </div>
+                    <span class="status-badge status-ativo">Ativo</span>
+                </div>
+                <div class="func-details">
+                    <div class="detail-row">
+                        <span class="detail-label">CPF:</span>
+                        <span class="detail-value">987.654.321-00</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">ana@iatechpro.com</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Telefone:</span>
+                        <span class="detail-value">(17) 91234-5678</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Salário:</span>
+                        <span class="detail-value">R$ 5.500,00</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Admissão:</span>
+                        <span class="detail-value">10/01/2022</span>
+                    </div>
+                </div>
+                <div class="func-actions">
+                    <button class="btn-action btn-edit" onclick="editFuncionario(2)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteFuncionario(2)">🗑️ Excluir</button>
+                </div>
+            </div>
+
+            <div class="func-card">
+                <div class="func-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="func-avatar">PO</div>
+                        <div class="func-info">
+                            <div class="func-name">Pedro Oliveira</div>
+                            <div class="func-cargo">Técnico em Eletrônica</div>
+                            <div class="func-especialidade">Manutenção e Reparo</div>
+                        </div>
+                    </div>
+                    <span class="status-badge status-ativo">Ativo</span>
+                </div>
+                <div class="func-details">
+                    <div class="detail-row">
+                        <span class="detail-label">CPF:</span>
+                        <span class="detail-value">456.789.123-00</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">pedro@iatechpro.com</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Telefone:</span>
+                        <span class="detail-value">(17) 99876-5432</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Salário:</span>
+                        <span class="detail-value">R$ 3.200,00</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Admissão:</span>
+                        <span class="detail-value">20/08/2023</span>
+                    </div>
+                </div>
+                <div class="func-actions">
+                    <button class="btn-action btn-edit" onclick="editFuncionario(3)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteFuncionario(3)">🗑️ Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Funcionário</h2>
+                <button class="btn-close" onclick="closeModal()">×</button>
+            </div>
+            <form id="funcionarioForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cpf">CPF *</label>
+                        <input type="text" id="cpf" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cargo">Cargo *</label>
+                        <input type="text" id="cargo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="especialidade">Especialidade</label>
+                        <input type="text" id="especialidade">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="salario">Salário</label>
+                        <input type="number" id="salario" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="data_admissao">Data de Admissão</label>
+                        <input type="date" id="data_admissao">
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="ativo">Status</label>
+                    <select id="ativo">
+                        <option value="S">Ativo</option>
+                        <option value="N">Inativo</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Salvar Funcionário</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('funcionarioForm').reset();
+        }
+        function goBack() {
+            window.location.href = "dashboardcentral.html";
+
+        }
+
+        function editFuncionario(id) {
+            alert(`Editando funcionário ID: ${id}`);
+            openModal();
+        }
+
+        function deleteFuncionario(id) {
+            if (confirm('Deseja realmente excluir este funcionário?')) {
+                alert(`Funcionário ID ${id} excluído!`);
+            }
+        }
+
+        document.getElementById('funcionarioForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Funcionário cadastrado com sucesso!');
+            closeModal();
+        });
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IATechPro - Equipamentos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Correção da LOGO para o cabeçalho (40x40px) */
+
+        /* O container (logo-small) é quem define a borda, o tamanho e o corte */
+        .logo-small {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #00a8e8;
+            /* Borda azul */
+            border-radius: 50%;
+
+            /* Configurações para centralizar a imagem e cortar o excesso */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 168, 232, 0.1);
+            /* Cor de fundo opcional */
+            overflow: hidden;
+            /* **CRUCIAL:** Garante que a imagem não vaze */
+            padding: 2px;
+            /* Espaçamento interno */
+        }
+
+        /* A imagem (header-logo-image) se ajusta ao tamanho interno do container */
+        .header-logo-image {
+            width: 100%;
+            /* Preenche 100% do container (40x40px) */
+            height: 100%;
+            object-fit: cover;
+            /* **CRUCIAL:** Faz a imagem preencher o espaço sem distorcer */
+            border-radius: 50%;
+            /* Faz a imagem parecer circular */
+            display: block;
+            /* Remover estilos de borda ou background desnecessários na IMG */
+            border: none;
+            background: none;
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand-name span {
+            color: #00a8e8;
+        }
+
+        .btn-back {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            color: #00a8e8;
+        }
+
+        .btn-novo {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-novo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 168, 232, 0.4);
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .equipment-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-5px);
+            border-color: #00a8e8;
+            box-shadow: 0 8px 25px rgba(0, 168, 232, 0.2);
+        }
+
+        .equipment-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .equipment-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .equipment-model {
+            color: #00a8e8;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .equipment-details {
+            margin: 15px 0;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .detail-label {
+            color: #a0a0a0;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .equipment-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: rgba(0, 168, 232, 0.2);
+            border: 1px solid #00a8e8;
+            color: #00a8e8;
+        }
+
+        .equipment-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-view {
+            background: rgba(52, 199, 89, 0.2);
+            color: #34c759;
+            border: 1px solid #34c759;
+        }
+
+        .btn-view:hover {
+            background: rgba(52, 199, 89, 0.3);
+        }
+
+        .btn-edit {
+            background: rgba(0, 168, 232, 0.2);
+            color: #00a8e8;
+            border: 1px solid #00a8e8;
+        }
+
+        .btn-edit:hover {
+            background: rgba(0, 168, 232, 0.3);
+        }
+
+        .btn-delete {
+            background: rgba(255, 59, 48, 0.2);
+            color: #ff3b30;
+            border: 1px solid #ff3b30;
+        }
+
+        .btn-delete:hover {
+            background: rgba(255, 59, 48, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 100%);
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #00a8e8;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #00a8e8;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 5px 20px rgba(0, 168, 232, 0.4);
+        }
+    </style>
+</head>
+
+<script src="storage-manager.js"></script>
+
+<body>
+    <div class="header">
+        <div class="logo-header">
+            <div class="logo-small">
+                <img src="image/Logo2.jpg" alt="Logo IATechPro" class="header-logo-image">
+            </div>
+            <div class="brand-name">IATech<span>pro</span></div>
+        </div>
+        <a href="#" class="btn-back" onclick="goBack()">← Voltar ao Dashboard</a>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>💻 Gestão de Equipamentos</h1>
+            <button class="btn-novo" onclick="openModal()">+ Novo Equipamento</button>
+        </div>
+
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Buscar por modelo, marca, número de série ou patrimônio..."
+                id="searchInput">
+        </div>
+
+        <div class="equipment-grid">
+            <div class="equipment-card">
+                <div class="equipment-icon">💻</div>
+                <div class="equipment-title">Notebook Dell</div>
+                <div class="equipment-model">Dell Inspiron 15 3000</div>
+                <div class="equipment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Patrimônio:</span>
+                        <span class="detail-value">PAT-2024-001</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Número de Série:</span>
+                        <span class="detail-value">SN123456789</span>
+                    </div>
+                </div>
+                <div class="equipment-tags">
+                    <span class="tag">💻 Notebook</span>
+                    <span class="tag">🏢 Corporativo</span>
+                </div>
+                <div class="equipment-actions">
+                    <button class="btn-action btn-view" onclick="viewEquipment(1)">👁️ Ver</button>
+                    <button class="btn-action btn-edit" onclick="editEquipment(1)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteEquipment(1)">🗑️</button>
+                </div>
+            </div>
+
+            <div class="equipment-card">
+                <div class="equipment-icon">🖥️</div>
+                <div class="equipment-title">Desktop HP</div>
+                <div class="equipment-model">HP ProDesk 400 G7</div>
+                <div class="equipment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Patrimônio:</span>
+                        <span class="detail-value">PAT-2024-002</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Número de Série:</span>
+                        <span class="detail-value">SN987654321</span>
+                    </div>
+                </div>
+                <div class="equipment-tags">
+                    <span class="tag">🖥️ Desktop</span>
+                    <span class="tag">⚙️ Produção</span>
+                </div>
+                <div class="equipment-actions">
+                    <button class="btn-action btn-view" onclick="viewEquipment(2)">👁️ Ver</button>
+                    <button class="btn-action btn-edit" onclick="editEquipment(2)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteEquipment(2)">🗑️</button>
+                </div>
+            </div>
+
+            <div class="equipment-card">
+                <div class="equipment-icon">🖨️</div>
+                <div class="equipment-title">Impressora Epson</div>
+                <div class="equipment-model">Epson EcoTank L3150</div>
+                <div class="equipment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Patrimônio:</span>
+                        <span class="detail-value">PAT-2024-003</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Número de Série:</span>
+                        <span class="detail-value">SN456789123</span>
+                    </div>
+                </div>
+                <div class="equipment-tags">
+                    <span class="tag">🖨️ Impressora</span>
+                    <span class="tag">🏢 Corporativo</span>
+                </div>
+                <div class="equipment-actions">
+                    <button class="btn-action btn-view" onclick="viewEquipment(3)">👁️ Ver</button>
+                    <button class="btn-action btn-edit" onclick="editEquipment(3)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteEquipment(3)">🗑️</button>
+                </div>
+            </div>
+
+            <div class="equipment-card">
+                <div class="equipment-icon">📱</div>
+                <div class="equipment-title">Smartphone Samsung</div>
+                <div class="equipment-model">Samsung Galaxy S21</div>
+                <div class="equipment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Patrimônio:</span>
+                        <span class="detail-value">PAT-2024-004</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Número de Série:</span>
+                        <span class="detail-value">SN789123456</span>
+                    </div>
+                </div>
+                <div class="equipment-tags">
+                    <span class="tag">📱 Smartphone</span>
+                    <span class="tag">👥 Pessoal</span>
+                </div>
+                <div class="equipment-actions">
+                    <button class="btn-action btn-view" onclick="viewEquipment(4)">👁️ Ver</button>
+                    <button class="btn-action btn-edit" onclick="editEquipment(4)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteEquipment(4)">🗑️</button>
+                </div>
+            </div>
+
+            <div class="equipment-card">
+                <div class="equipment-icon">🔌</div>
+                <div class="equipment-title">Roteador TP-Link</div>
+                <div class="equipment-model">TP-Link Archer C6</div>
+                <div class="equipment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Patrimônio:</span>
+                        <span class="detail-value">PAT-2024-005</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Número de Série:</span>
+                        <span class="detail-value">SN321654987</span>
+                    </div>
+                </div>
+                <div class="equipment-tags">
+                    <span class="tag">🔌 Rede</span>
+                    <span class="tag">🏢 Infraestrutura</span>
+                </div>
+                <div class="equipment-actions">
+                    <button class="btn-action btn-view" onclick="viewEquipment(5)">👁️ Ver</button>
+                    <button class="btn-action btn-edit" onclick="editEquipment(5)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteEquipment(5)">🗑️</button>
+                </div>
+            </div>
+
+            <div class="equipment-card">
+                <div class="equipment-icon">⌨️</div>
+                <div class="equipment-title">Monitor LG</div>
+                <div class="equipment-model">LG UltraWide 29"</div>
+                <div class="equipment-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Patrimônio:</span>
+                        <span class="detail-value">PAT-2024-006</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Número de Série:</span>
+                        <span class="detail-value">SN654987321</span>
+                    </div>
+                </div>
+                <div class="equipment-tags">
+                    <span class="tag">🖥️ Monitor</span>
+                    <span class="tag">⚙️ Produção</span>
+                </div>
+                <div class="equipment-actions">
+                    <button class="btn-action btn-view" onclick="viewEquipment(6)">👁️ Ver</button>
+                    <button class="btn-action btn-edit" onclick="editEquipment(6)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteEquipment(6)">🗑️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Equipamento</h2>
+                <button class="btn-close" onclick="closeModal()">×</button>
+            </div>
+            <form id="equipmentForm">
+                <div class="form-group">
+                    <label for="modelo_marca">Modelo / Marca *</label>
+                    <input type="text" id="modelo_marca" placeholder="Ex: Dell Inspiron 15" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="patrimonio">Número de Patrimônio *</label>
+                    <input type="text" id="patrimonio" placeholder="Ex: PAT-2024-001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="num_serie">Número de Série *</label>
+                    <input type="text" id="num_serie" placeholder="Ex: SN123456789" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Cadastrar Equipamento</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('equipmentForm').reset();
+        }
+
+        function goBack() {
+            window.location.href = "dashboardcentral.html";
+        }
+
+
+
+        function viewEquipment(id) {
+            alert(`Visualizando detalhes do equipamento ID: ${id}`);
+        }
+
+        function editEquipment(id) {
+            alert(`Editando equipamento ID: ${id}`);
+            openModal();
+        }
+
+        function deleteEquipment(id) {
+            if (confirm('Deseja realmente excluir este equipamento?')) {
+                alert(`Equipamento ID ${id} excluído!`);
+            }
+        }
+
+        document.getElementById('equipmentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Equipamento cadastrado com sucesso!');
+            closeModal();
+        });
+
+    
+
+    </script>
+</body>
+
+</html>

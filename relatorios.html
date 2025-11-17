@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IATechPro - Relatórios Gerenciais</title>
+    <style>
+        /* ==================== Estilos Globais (Padrão IATechPro) ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+      /* Correção da LOGO para o cabeçalho (40x40px) */
+
+        /* O container (logo-small) é quem define a borda, o tamanho e o corte */
+        .logo-small {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #00a8e8; /* Borda azul */
+            border-radius: 50%;
+            
+            /* Configurações para centralizar a imagem e cortar o excesso */
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 168, 232, 0.1); /* Cor de fundo opcional */
+            overflow: hidden; /* **CRUCIAL:** Garante que a imagem não vaze */
+            padding: 2px; /* Espaçamento interno */
+        }
+
+            /* A imagem dentro do container, ajustando-se ao espaço */
+            .header-logo-image {
+                /* Novo estilo para a imagem da logo */
+
+            width: 40px; /* Mantém a largura do logo-small */
+            height: 40px; /* Mantém a altura do logo-small */
+            border-radius: 50%; /* Mantém o formato circular, se desejar */
+            object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+            border: 2px solid #00a8e8; /* Mantém a borda (opcional) */
+            padding: 2px; /* Espaçamento interno (opcional, para a borda aparecer melhor) */
+            background-color: #fff; /* Fundo branco para logos transparentes (opcional) */
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand-name span {
+            color: #00a8e8;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            background: rgba(0, 168, 232, 0.2);
+            border: 1px solid #00a8e8;
+            border-radius: 6px;
+            color: #00a8e8;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-action:hover {
+            background: rgba(0, 168, 232, 0.3);
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: #a0a0a0;
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .btn-back:hover {
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #00a8e8;
+            border-bottom: 2px solid rgba(0, 168, 232, 0.3);
+            padding-bottom: 10px;
+        }
+        
+        /* ==================== Estilos Específicos do Relatórios ==================== */
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .report-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .report-card:hover {
+            transform: translateY(-5px);
+            border-color: #00a8e8;
+        }
+
+        .report-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #00a8e8;
+        }
+
+        .report-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .report-description {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin-bottom: 20px;
+        }
+
+        .btn-view-report {
+            align-self: flex-start;
+            padding: 10px 20px;
+            background: #00a8e8;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-view-report:hover {
+            background: #0077b6;
+        }
+        
+        /* ==================== Estilo do Modal de Configuração (Opcional) ==================== */
+        .modal {
+            display: none; /* Escondido por padrão */
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a2f4a 0%, #0a1628 100%);
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: #00a8e8;
+            font-size: 24px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #aaa;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-close:hover,
+        .modal-close:focus {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 12px;
+            background: #00a8e8;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-generate:hover {
+            background: #0077b6;
+        }
+
+        
+                /* Estilo para personalizar o dropdown (lista de opções) */
+                select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* Estilo da lista suspensa (para navegadores que permitem) */
+        select option {
+            background-color: #576a83; /* Fundo escuro */
+            color: #fff; /* Texto branco */
+        }
+
+        /* Corrige o fundo do menu aberto no Chrome/Edge */
+        select:focus option:checked,
+        select:focus option:hover {
+            background-color: #0077b6 !important;
+        }
+
+        /* (Opcional) Ícone de seta customizado */
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,<svg fill='white' height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 30px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-header">
+            <img src="image/Logo2.jpg" alt="Logo IATechPro" class="header-logo-image">
+            <div class="brand-name">IATech<span>pro</span></div>
+        </div>
+        <div class="user-actions">
+            <button class="btn-back" onclick="goBack()">« Voltar ao Dashboard</button>
+            <button class="btn-action" onclick="logout()">Sair</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="page-title">📊 Relatórios e Análises Gerenciais</h1>
+
+        <div class="report-grid">
+            
+            <div class="report-card">
+                <div>
+                    <span class="report-icon">📈</span>
+                    <div class="report-title">Desempenho de Ordens de Serviço</div>
+                    <div class="report-description">Análise de tempo médio de resolução, ordens por técnico e taxa de conclusão.</div>
+                </div>
+                <button class="btn-view-report" onclick="openModal('os')">Configurar e Gerar</button>
+            </div>
+
+            <div class="report-card">
+                <div>
+                    <span class="report-icon">💰</span>
+                    <div class="report-title">Faturamento e Clientes</div>
+                    <div class="report-description">Relatório de clientes mais lucrativos e receita gerada por tipo de serviço.</div>
+                </div>
+                <button class="btn-view-report" onclick="openModal('clientes')">Configurar e Gerar</button>
+            </div>
+
+            <div class="report-card">
+                <div>
+                    <span class="report-icon">🧑‍💻</span>
+                    <div class="report-title">Produtividade de Funcionários</div>
+                    <div class="report-description">Métricas individuais de funcionários, como chamados atendidos e nota de satisfação média.</div>
+                </div>
+                <button class="btn-view-report" onclick="openModal('funcionarios')">Configurar e Gerar</button>
+            </div>
+
+            <div class="report-card">
+                <div>
+                    <span class="report-icon">⚙️</span>
+                    <div class="report-title">Inventário e Manutenção de Equipamentos</div>
+                    <div class="report-description">Relatório sobre o inventário de equipamentos e histórico de manutenções.</div>
+                </div>
+                <button class="btn-view-report" onclick="openModal('equipamentos')">Configurar e Gerar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">Configurar Relatório</h3>
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="periodo">Período</label>
+                    <select id="periodo" required>
+                        <option value="mes">Últimos 30 dias</option>
+                        <option value="trimestre">Últimos 3 meses</option>
+                        <option value="ano">Último ano</option>
+                        <option value="custom">Período customizado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo_saida">Formato de Saída</label>
+                    <select id="tipo_saida" required>
+                        <option value="pdf">PDF</option>
+                        <option value="excel">Excel (.xlsx)</option>
+                        <option value="tela">Visualizar na Tela</option>
+                    </select>
+                </div>
+
+                <div id="additionalFields">
+                    </div>
+
+                <button type="submit" class="btn-generate">Gerar Relatório</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modalTitle');
+        const additionalFields = document.getElementById('additionalFields');
+
+        function goBack() {
+            // Assumindo que o dashboardcentral.html é o arquivo de retorno.
+            window.location.href = 'dashboardcentral.html';
+        }
+
+        function logout() {
+            if(confirm('Deseja realmente sair do sistema?')) {
+                // Redirecionar para paginalogin.html (exemplo)
+                // window.location.href = 'paginalogin.html';
+                alert('Logout realizado com sucesso!');
+            }
+        }
+
+        function openModal(reportType) {
+            let title = "Configurar Relatório";
+            additionalFields.innerHTML = ''; // Limpa campos adicionais
+
+            if (reportType === 'os') {
+                title = "Configurar Relatório de Desempenho de OS";
+                additionalFields.innerHTML = `
+                    <div class="form-group">
+                        <label for="tecnico">Filtrar por Técnico</label>
+                        <select id="tecnico">
+                            <option value="todos">Todos</option>
+                            <option value="tecnico1">Técnico A</option>
+                            <option value="tecnico2">Técnico B</option>
+                        </select>
+                    </div>
+                `;
+            } else if (reportType === 'clientes') {
+                title = "Configurar Relatório de Faturamento";
+                additionalFields.innerHTML = `
+                    <div class="form-group">
+                        <label for="servico">Filtrar por Tipo de Serviço</label>
+                        <select id="servico">
+                            <option value="todos">Todos</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="instalacao">Instalação</option>
+                        </select>
+                    </div>
+                `;
+            } else if (reportType === 'funcionarios') {
+                title = "Configurar Relatório de Produtividade";
+                // Nenhum campo adicional por enquanto
+            } else if (reportType === 'equipamentos') {
+                title = "Configurar Relatório de Equipamentos";
+                additionalFields.innerHTML = `
+                    <div class="form-group">
+                        <label for="status_equip">Filtrar por Status</label>
+                        <select id="status_equip">
+                            <option value="todos">Todos</option>
+                            <option value="estoque">Em Estoque</option>
+                            <option value="manutencao">Em Manutenção</option>
+                        </select>
+                    </div>
+                `;
+            }
+
+            modalTitle.textContent = title;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Fecha o modal se clicar fora dele
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Simulação de submissão do formulário
+        document.getElementById('reportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const periodo = document.getElementById('periodo').value;
+            const saida = document.getElementById('tipo_saida').value;
+            
+            alert(`Relatório ${modalTitle.textContent.replace('Configurar ', '')} solicitado!\nPeríodo: ${periodo}\nSaída: ${saida}\nProcessando...`);
+            
+            // Aqui seria feita a chamada AJAX real para gerar o relatório
+            closeModal();
+        });
+    </script>
+</body>
+</html>

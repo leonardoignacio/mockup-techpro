@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IATechPro - Clientes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+            .logo-header {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+
+        /* Correção da LOGO para o cabeçalho (40x40px) */
+
+        /* O container (logo-small) é quem define a borda, o tamanho e o corte */
+        .logo-small {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #00a8e8;
+            /* Borda azul */
+            border-radius: 50%;
+
+            /* Configurações para centralizar a imagem e cortar o excesso */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 168, 232, 0.1);
+            /* Cor de fundo opcional */
+            overflow: hidden;
+            /* **CRUCIAL:** Garante que a imagem não vaze */
+            padding: 2px;
+            /* Espaçamento interno */
+        }
+
+        /* A imagem dentro do container, ajustando-se ao espaço */
+        .header-logo-image {
+            /* Novo estilo para a imagem da logo */
+
+            width: 40px;
+            /* Mantém a largura do logo-small */
+            height: 40px;
+            /* Mantém a altura do logo-small */
+            border-radius: 50%;
+            /* Mantém o formato circular, se desejar */
+            object-fit: cover;
+            /* Garante que a imagem preencha o espaço sem distorcer */
+            border: 2px solid #00a8e8;
+            /* Mantém a borda (opcional) */
+            padding: 2px;
+            /* Espaçamento interno (opcional, para a borda aparecer melhor) */
+            background-color: #fff;
+            /* Fundo branco para logos transparentes (opcional) */
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand-name span {
+            color: #00a8e8;
+        }
+
+        .btn-back {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            color: #00a8e8;
+        }
+
+        .btn-novo {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-novo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 168, 232, 0.4);
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .table-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(0, 168, 232, 0.1);
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            color: #00a8e8;
+            border-bottom: 2px solid rgba(0, 168, 232, 0.3);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-ativo {
+            background: rgba(52, 199, 89, 0.2);
+            color: #34c759;
+            border: 1px solid #34c759;
+        }
+
+        .status-inativo {
+            background: rgba(255, 59, 48, 0.2);
+            color: #ff3b30;
+            border: 1px solid #ff3b30;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: rgba(0, 168, 232, 0.2);
+            color: #00a8e8;
+            border: 1px solid #00a8e8;
+        }
+
+        .btn-edit:hover {
+            background: rgba(0, 168, 232, 0.3);
+        }
+
+        .btn-delete {
+            background: rgba(255, 59, 48, 0.2);
+            color: #ff3b30;
+            border: 1px solid #ff3b30;
+        }
+
+        .btn-delete:hover {
+            background: rgba(255, 59, 48, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 100%);
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #00a8e8;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background: hsla(0, 8%, 88%, 0.14);
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #00a8e8;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 5px 20px rgba(0, 168, 232, 0.4);
+        }
+
+
+        /* Estilo para personalizar o dropdown (lista de opções) */
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* Estilo da lista suspensa (para navegadores que permitem) */
+        select option {
+            background-color: #576a83;
+            /* Fundo escuro */
+            color: #fff;
+            /* Texto branco */
+        }
+
+        /* Corrige o fundo do menu aberto no Chrome/Edge */
+        select:focus option:checked,
+        select:focus option:hover {
+            background-color: #0077b6 !important;
+        }
+
+        /* (Opcional) Ícone de seta customizado */
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,<svg fill='white' height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-header">
+            <div class="logo-small">
+                <img src="image/Logo2.jpg" alt="Logo IATechPro" class="header-logo-image">
+            </div>
+            <div class="brand-name">IATech<span>pro</span></div>
+        </div>
+        <a href="#" class="btn-back" onclick="goBack()">← Voltar ao Dashboard</a>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>👥 Gestão de Clientes</h1>
+            <button class="btn-novo" onclick="openModal()">+ Novo Cliente</button>
+        </div>
+
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Buscar por nome, CPF/CNPJ, email ou telefone..." id="searchInput">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>CPF/CNPJ</th>
+                        <th>Telefone</th>
+                        <th>Email</th>
+                        <th>Cidade</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="clientesTable">
+                    <tr>
+                        <td>001</td>
+                        <td>João Silva Ltda</td>
+                        <td>12.345.678/0001-90</td>
+                        <td>(17) 98765-4321</td>
+                        <td>joao@empresa.com</td>
+                        <td>Catanduva - SP</td>
+                        <td><span class="status-badge status-ativo">Ativo</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit" onclick="editCliente(1)">✏️ Editar</button>
+                                <button class="btn-action btn-delete" onclick="deleteCliente(1)">🗑️ Excluir</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>002</td>
+                        <td>Maria Santos</td>
+                        <td>123.456.789-00</td>
+                        <td>(17) 91234-5678</td>
+                        <td>maria.santos@email.com</td>
+                        <td>São José do Rio Preto - SP</td>
+                        <td><span class="status-badge status-ativo">Ativo</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit" onclick="editCliente(2)">✏️ Editar</button>
+                                <button class="btn-action btn-delete" onclick="deleteCliente(2)">🗑️ Excluir</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>003</td>
+                        <td>TechCorp Sistemas</td>
+                        <td>98.765.432/0001-11</td>
+                        <td>(17) 3322-1100</td>
+                        <td>contato@techcorp.com.br</td>
+                        <td>Catanduva - SP</td>
+                        <td><span class="status-badge status-inativo">Inativo</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-edit" onclick="editCliente(3)">✏️ Editar</button>
+                                <button class="btn-action btn-delete" onclick="deleteCliente(3)">🗑️ Excluir</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Cliente</h2>
+                <button class="btn-close" onclick="closeModal()">×</button>
+            </div>
+            <form id="clienteForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome / Razão Social *</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cpf_cnpj">CPF/CNPJ *</label>
+                        <input type="text" id="cpf_cnpj" required>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="cpf_cnpj">Data de Cadastro*</label>
+                    <input type="datetime-local" required>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="endereco">Endereço</label>
+                    <input type="text" id="endereco">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade">
+                    </div>
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+                        <select id="estado">
+                            <option value="SP">São Paulo</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="MG">Minas Gerais</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cep">CEP</label>
+                        <input type="text" id="cep">
+                    </div>
+                    <div class="form-group">
+                        <label for="ativo">Status</label>
+                        <select id="ativo">
+                            <option value="S">Ativo</option>
+                            <option value="N">Inativo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Salvar Cliente</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.getElementById('clienteForm').reset();
+        }
+
+        function goBack() {
+            window.location.href = "dashboardcentral.html";
+        }
+
+        function editCliente(id) {
+            alert(`Editando cliente ID: ${id}`);
+            openModal();
+        }
+
+        function deleteCliente(id) {
+            if (confirm('Deseja realmente excluir este cliente?')) {
+                alert(`Cliente ID ${id} excluído!`);
+            }
+        }
+
+        document.getElementById('clienteForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Cliente cadastrado com sucesso!');
+            closeModal();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+            console.log('Buscando:', e.target.value);
+        });
+
+
+    
+       
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IATechPro - Assistente Virtual IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+      /* Correção da LOGO para o cabeçalho (40x40px) */
+
+        /* O container (logo-small) é quem define a borda, o tamanho e o corte */
+        .logo-small {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #00a8e8; /* Borda azul */
+            border-radius: 50%;
+            
+            /* Configurações para centralizar a imagem e cortar o excesso */
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 168, 232, 0.1); /* Cor de fundo opcional */
+            overflow: hidden; /* **CRUCIAL:** Garante que a imagem não vaze */
+            padding: 2px; /* Espaçamento interno */
+        }
+
+            /* A imagem dentro do container, ajustando-se ao espaço */
+            .header-logo-image {
+                /* Novo estilo para a imagem da logo */
+
+            width: 40px; /* Mantém a largura do logo-small */
+            height: 40px; /* Mantém a altura do logo-small */
+            border-radius: 50%; /* Mantém o formato circular, se desejar */
+            object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+            border: 2px solid #00a8e8; /* Mantém a borda (opcional) */
+            padding: 2px; /* Espaçamento interno (opcional, para a borda aparecer melhor) */
+            background-color: #fff; /* Fundo branco para logos transparentes (opcional) */
+        }
+
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand-name span {
+            color: #00a8e8;
+        }
+
+        .btn-back {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+            height: calc(100vh - 100px);
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00a8e8;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-item {
+            background: rgba(0, 168, 232, 0.1);
+            border: 1px solid #00a8e8;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00a8e8;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #a0a0a0;
+        }
+
+        .interaction-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .interaction-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00a8e8;
+        }
+
+        .interaction-date {
+            font-size: 11px;
+            color: #a0a0a0;
+            margin-bottom: 5px;
+        }
+
+        .interaction-preview {
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .interaction-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .badge-resolvido {
+            background: rgba(52, 199, 89, 0.2);
+            color: #34c759;
+            border: 1px solid #34c759;
+        }
+
+        .badge-pendente {
+            background: rgba(255, 204, 0, 0.2);
+            color: #ffcc00;
+            border: 1px solid #ffcc00;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ai-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .chat-info h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .chat-status {
+            font-size: 13px;
+            color: #34c759;
+        }
+
+        .whatsapp-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        padding: 12px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        animation: pulse 2s infinite;
+    }
+
+    .whatsapp-icon-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: white;
+        padding: 5px;
+    }
+
+
+.whatsapp-badge:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(37, 211, 102, 0.6);
+    }
+}
+
+.whatsapp-icon {
+    width: 30px;
+    height: 30px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.whatsapp-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.whatsapp-text strong {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.whatsapp-text small {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .message.ai .message-avatar {
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        .message-content {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+        }
+
+        .message.user .message-content {
+            background: rgba(0, 168, 232, 0.1);
+            border-color: #00a8e8;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #a0a0a0;
+            margin-bottom: 5px;
+        }
+
+        .message-text {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .satisfaction {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .satisfaction-label {
+            font-size: 12px;
+            color: #a0a0a0;
+        }
+
+        .satisfaction-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .satisfaction-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .satisfaction-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+        }
+
+        .input-wrapper input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-send {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 168, 232, 0.4);
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 0 20px 15px;
+        }
+
+        .quick-action {
+            padding: 8px 16px;
+            background: rgba(0, 168, 232, 0.1);
+            border: 1px solid #00a8e8;
+            border-radius: 20px;
+            color: #00a8e8;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-action:hover {
+            background: rgba(0, 168, 232, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Modal WhatsApp */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #1d2b3a;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #00a8e8;
+}
+
+.modal-content img {
+  width: 200px;
+  border-radius: 8px;
+}
+
+.close {
+  font-size: 24px;
+  cursor: pointer;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+
+    </style>
+</head>
+
+<!-- Modal WhatsApp -->
+<div id="whatsappModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeWhatsAppModal()">&times;</span>
+      <h3>Fale Conosco pelo WhatsApp</h3>
+      
+      <!-- QR CODE -->
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/5511987654321" 
+           alt="QR Code WhatsApp">
+  
+      <!-- Texto com link -->
+      <p style="margin-top: 10px;">
+        Clique aqui: <br>
+        <a href="https://wa.me/5511987654321" target="_blank" style="color:#25D366; font-weight:bold;">
+          +55 11 98765-4321
+        </a>
+      </p>
+    </div>
+  </div>
+  
+<body>
+    <div class="header">
+        <div class="logo-header">
+            <img src="image/Logo2.jpg" alt="Logo IATechPro" class="header-logo-image">
+            <div class="brand-name">IATech<span>pro</span></div>
+        </div>
+        <a href="#" class="btn-back" onclick="goBack()">← Voltar ao Dashboard</a>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-title">📊 Estatísticas da IA</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">89%</div>
+                    <div class="stat-label">Taxa de Satisfação</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Problemas Resolvidos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">2.5h</div>
+                    <div class="stat-label">Tempo Médio de Resposta</div>
+                </div>
+            </div>
+
+            <div class="sidebar-title">💬 Interações Recentes</div>
+            <div class="interaction-item" onclick="loadInteraction(1)">
+                <div class="interaction-date">05/11/2025 - 14:30</div>
+                <div class="interaction-preview">Como resolver problema de tela preta no notebook?</div>
+                <span class="interaction-badge badge-resolvido">✅ Resolvido</span>
+            </div>
+            <div class="interaction-item" onclick="loadInteraction(2)">
+                <div class="interaction-date">05/11/2025 - 11:15</div>
+                <div class="interaction-preview">Impressora com listras nas impressões...</div>
+                <span class="interaction-badge badge-resolvido">✅ Resolvido</span>
+            </div>
+            <div class="interaction-item" onclick="loadInteraction(3)">
+                <div class="interaction-date">04/11/2025 - 16:45</div>
+                <div class="interaction-preview">Internet instável e quedas de conexão</div>
+                <span class="interaction-badge badge-resolvido">✅ Resolvido</span>
+            </div>
+            <div class="interaction-item" onclick="loadInteraction(4)">
+                <div class="interaction-date">04/11/2025 - 09:20</div>
+                <div class="interaction-preview">Computador lento, possível vírus?</div>
+                <span class="interaction-badge badge-pendente">⏳ Em análise</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <div class="ai-avatar">🤖</div>
+                    <div class="chat-info">
+                        <h2>Assistente Virtual IA</h2>
+                        <div class="chat-status">🟢 Online e Pronto para Ajudar</div>
+                    </div>
+                </div>
+                <div class="whatsapp-badge" onclick="openWhatsApp()">
+                    <img src="image/logo-whatsapp.png" alt="Logo WhatsApp" class="whatsapp-icon-logo">
+                    <div class="whatsapp-text">
+                        <strong>Fale com a IA</strong>
+                        <small>Via WhatsApp</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <div class="quick-action" onclick="sendQuickMessage('Como diagnosticar problemas de hardware?')">
+                    🔧 Diagnóstico de Hardware
+                </div>
+                <div class="quick-action" onclick="sendQuickMessage('Quais são os problemas mais comuns?')">
+                    📊 Problemas Comuns
+                </div>
+                <div class="quick-action" onclick="sendQuickMessage('Como otimizar atendimento?')">
+                    ⚡ Otimização
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-time">Hoje às 14:25</div>
+                        <div class="message-text">
+                            Olá! Sou o Assistente Virtual da IATechPro. Estou aqui para ajudar com diagnósticos técnicos, sugestões de solução e análise de problemas. Como posso auxiliar você hoje?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message user">
+                    <div class="message-avatar">👤</div>
+                    <div class="message-content">
+                        <div class="message-time">Hoje às 14:26</div>
+                        <div class="message-text">
+                            Tenho um notebook que não está ligando. A tela fica preta e não emite nenhum som.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message ai">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-time">Hoje às 14:26</div>
+                        <div class="message-text">
+                            Entendo. Vou ajudá-lo a diagnosticar esse problema. Baseado na descrição, existem algumas possíveis causas:<br><br>
+
+                            <strong>1. Problema de energia/bateria:</strong><br>
+                            - Tente conectar o carregador e verificar se o LED de carga acende<br>
+                            - Remova a bateria e tente ligar apenas com o carregador<br><br>
+
+                            <strong>2. Problema de memória RAM:</strong><br>
+                            - Retire e reencaixe os módulos de memória<br>
+                            - Teste com apenas um módulo por vez<br><br>
+
+                            <strong>3. Problema de vídeo:</strong><br>
+                            - Conecte um monitor externo para verificar se a GPU está funcionando<br><br>
+
+                            Qual dessas opções você gostaria de tentar primeiro?
+                        </div>
+                        <div class="satisfaction">
+                            <span class="satisfaction-label">Esta resposta foi útil?</span>
+                            <div class="satisfaction-buttons">
+                                <button class="satisfaction-btn" onclick="rateSatisfaction('positive')">👍</button>
+                                <button class="satisfaction-btn" onclick="rateSatisfaction('neutral')">😐</button>
+                                <button class="satisfaction-btn" onclick="rateSatisfaction('negative')">👎</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message user">
+                    <div class="message-avatar">👤</div>
+                    <div class="message-content">
+                        <div class="message-time">Hoje às 14:28</div>
+                        <div class="message-text">
+                            Vou tentar remover e reencaixar a memória RAM primeiro. Como faço isso?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message ai">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-time">Hoje às 14:28</div>
+                        <div class="message-text">
+                            Ótima escolha! Aqui está o passo a passo:<br><br>
+
+                            <strong>⚠️ IMPORTANTE: Desligue o notebook e remova a bateria antes de iniciar!</strong><br><br>
+
+                            <strong>Passo 1:</strong> Localize o compartimento de memória (geralmente na parte inferior)<br>
+                            <strong>Passo 2:</strong> Remova os parafusos da tampa do compartimento<br>
+                            <strong>Passo 3:</strong> Afaste os clipes laterais que prendem a memória<br>
+                            <strong>Passo 4:</strong> Retire o módulo cuidadosamente (ele sairá em ângulo de ~30°)<br>
+                            <strong>Passo 5:</strong> Limpe os contatos dourados com borracha branca<br>
+                            <strong>Passo 6:</strong> Reencaixe firmemente até ouvir um "click"<br>
+                            <strong>Passo 7:</strong> Recoloque a tampa e teste<br><br>
+
+                            Isso resolve em aproximadamente 60% dos casos de tela preta. Me avise o resultado!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Digite sua mensagem para a IA..." onkeypress="handleKeyPress(event)">
+                    <span style="cursor: pointer;" onclick="attachFile()">📎</span>
+                </div>
+                <button class="btn-send" onclick="sendMessage()">Enviar 📤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+         function goBack() {
+            window.location.href = "dashboardcentral.html";
+        }
+
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+            const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+            const userMessage = `
+                <div class="message user">
+                    <div class="message-avatar">👤</div>
+                    <div class="message-content">
+                        <div class="message-time">Hoje às ${now}</div>
+                        <div class="message-text">${message}</div>
+                    </div>
+                </div>
+            `;
+
+            chatMessages.insertAdjacentHTML('beforeend', userMessage);
+            input.value = '';
+
+            setTimeout(() => {
+                const aiResponse = `
+                    <div class="message ai">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <div class="message-time">Hoje às ${now}</div>
+                            <div class="message-text">
+                                Entendi sua solicitação. Estou analisando o problema e buscando a melhor solução. 
+                                Com base na minha base de conhecimento e em casos similares anteriores, posso ajudá-lo a resolver isso rapidamente.
+                            </div>
+                            <div class="satisfaction">
+                                <span class="satisfaction-label">Esta resposta foi útil?</span>
+                                <div class="satisfaction-buttons">
+                                    <button class="satisfaction-btn" onclick="rateSatisfaction('positive')">👍</button>
+                                    <button class="satisfaction-btn" onclick="rateSatisfaction('neutral')">😐</button>
+                                    <button class="satisfaction-btn" onclick="rateSatisfaction('negative')">👎</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.insertAdjacentHTML('beforeend', aiResponse);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendQuickMessage(message) {
+            document.getElementById('messageInput').value = message;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function rateSatisfaction(rating) {
+            const messages = {
+                positive: 'Obrigado pelo feedback positivo! 😊',
+                neutral: 'Obrigado pelo feedback. Vou melhorar! 🤔',
+                negative: 'Desculpe não ter ajudado. Vou aprender com isso! 😔'
+            };
+            alert(messages[rating]);
+        }
+
+        function loadInteraction(id) {
+            alert(`Carregando interação #${id}...`);
+        }
+
+        function attachFile() {
+            alert('Funcionalidade de anexar arquivos em desenvolvimento! 📎');
+        }
+    </script>
+</body>
+</html>
