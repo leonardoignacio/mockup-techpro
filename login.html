@@ -153,33 +153,43 @@
             <p>Esqueceu a senha? <a href="#">Recuperar acesso</a></p>
         </div>
     </div>
-
+    <script src="./js/base_url.js"></script>
     <script>
         let tentativas = 0;
 
-        function validarLogin() {
+        const  validarLogin = async ()=> {
             const usuario = document.getElementById('usuario').value;
             const senha = document.getElementById('senha').value;
             const erro = document.getElementById('erroLogin');
             const tentativasRestantes = document.getElementById('tentativasRestantes');
-
-            if (usuario === 'admin' && senha === '123') {
-                window.location.href = 'dashboardcentral.html';
-            } else {
-                tentativas++;
-                erro.textContent = 'Usuário ou senha inválidos.';
-                tentativasRestantes.textContent = `Tentativas: ${tentativas} de 3`;
-
-                if (tentativas >= 3) {
-                    alert('Limite de Tentativas! Tente novamente mais tarde.');
-                    document.querySelector('.btn-login').disabled = true;
-
-
-                }
-
+            if (usuario.trim() !== "" || senha.trim() !== ""){
+                const data = {
+                username:usuario,
+                password:senha
             }
-        }
+            try {
+                let response = await fetch(
+                `${API_BASE_URL}/auth/login/`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                }
+            )
+            response = await response.json()
+            console.log(response)  
+            sessionStorage.setItem("token", response.access);
+            sessionStorage.setItem("refresh", response.refresh);
+            window.location.href="dashboardcentral.html"
+        } catch (error) {
+            console.log(error)
+            window.location.href="login.html"
+            }    
+            }
+                      
 
+        }    
+            
     </script>
 </body>
 

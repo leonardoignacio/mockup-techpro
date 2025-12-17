@@ -435,8 +435,7 @@
     </style>
 </head>
 
-<script src="storage-manager.js"></script>
-
+<script src="./js/base_url.js"></script>
 
 <body>
     <div class="header">
@@ -444,13 +443,13 @@
             <img src="image/Logo2.jpg" alt="Logo IATechPro" class="header-logo-image">
             <div class="brand-name">IATech<span>pro</span></div>
         </div>
-        <a href="#" class="btn-back" onclick="goBack()">← Voltar ao Dashboard</a>
+        <a href="#" class="btn-back" onclick="goBack()"> Voltar ao Dashboard</a>
     </div>
 
     <div class="container">
         <div class="page-header">
             <h1>👨‍🔧 Gestão de Funcionários</h1>
-            <button class="btn-novo" onclick="openModal()">+ Novo Funcionário</button>
+            <button class="btn-novo" onclick="openModal()">Novo Funcionário</button>
         </div>
 
         <div class="filters">
@@ -474,189 +473,128 @@
             </div>
         </div>
 
-        <div class="cards-grid">
-            <div class="func-card">
-                <div class="func-header">
-                    <div style="display: flex; align-items: center;">
-                        <div class="func-avatar">CS</div>
-                        <div class="func-info">
-                            <div class="func-name">Carlos Silva</div>
-                            <div class="func-cargo">Técnico em Informática</div>
-                            <div class="func-especialidade">Hardware e Redes</div>
-                        </div>
-                    </div>
-                    <span class="status-badge status-ativo">Ativo</span>
-                </div>
-                <div class="func-details">
-                    <div class="detail-row">
-                        <span class="detail-label">CPF:</span>
-                        <span class="detail-value">123.456.789-00</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Email:</span>
-                        <span class="detail-value">carlos@iatechpro.com</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Telefone:</span>
-                        <span class="detail-value">(17) 98765-4321</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Salário:</span>
-                        <span class="detail-value">R$ 3.500,00</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Admissão:</span>
-                        <span class="detail-value">15/03/2023</span>
-                    </div>
-                </div>
-                <div class="func-actions">
-                    <button class="btn-action btn-edit" onclick="editFuncionario(1)">✏️ Editar</button>
-                    <button class="btn-action btn-delete" onclick="deleteFuncionario(1)">🗑️ Excluir</button>
-                </div>
-            </div>
+        <div id="lista-cards" class="cards-grid">
+            
 
-            <div class="func-card">
-                <div class="func-header">
-                    <div style="display: flex; align-items: center;">
-                        <div class="func-avatar">AS</div>
-                        <div class="func-info">
-                            <div class="func-name">Ana Santos</div>
-                            <div class="func-cargo">Gerente de Suporte</div>
-                            <div class="func-especialidade">Gestão de Equipes</div>
-                        </div>
-                    </div>
-                    <span class="status-badge status-ativo">Ativo</span>
-                </div>
-                <div class="func-details">
-                    <div class="detail-row">
-                        <span class="detail-label">CPF:</span>
-                        <span class="detail-value">987.654.321-00</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Email:</span>
-                        <span class="detail-value">ana@iatechpro.com</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Telefone:</span>
-                        <span class="detail-value">(17) 91234-5678</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Salário:</span>
-                        <span class="detail-value">R$ 5.500,00</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Admissão:</span>
-                        <span class="detail-value">10/01/2022</span>
-                    </div>
-                </div>
-                <div class="func-actions">
-                    <button class="btn-action btn-edit" onclick="editFuncionario(2)">✏️ Editar</button>
-                    <button class="btn-action btn-delete" onclick="deleteFuncionario(2)">🗑️ Excluir</button>
-                </div>
-            </div>
 
-            <div class="func-card">
-                <div class="func-header">
-                    <div style="display: flex; align-items: center;">
-                        <div class="func-avatar">PO</div>
-                        <div class="func-info">
-                            <div class="func-name">Pedro Oliveira</div>
-                            <div class="func-cargo">Técnico em Eletrônica</div>
-                            <div class="func-especialidade">Manutenção e Reparo</div>
-                        </div>
-                    </div>
-                    <span class="status-badge status-ativo">Ativo</span>
-                </div>
-                <div class="func-details">
-                    <div class="detail-row">
-                        <span class="detail-label">CPF:</span>
-                        <span class="detail-value">456.789.123-00</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Email:</span>
-                        <span class="detail-value">pedro@iatechpro.com</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Telefone:</span>
-                        <span class="detail-value">(17) 99876-5432</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Salário:</span>
-                        <span class="detail-value">R$ 3.200,00</span>
-                    </div>
-                    <div class="detail-row">
-                        <span class="detail-label">Admissão:</span>
-                        <span class="detail-value">20/08/2023</span>
-                    </div>
-                </div>
-                <div class="func-actions">
-                    <button class="btn-action btn-edit" onclick="editFuncionario(3)">✏️ Editar</button>
-                    <button class="btn-action btn-delete" onclick="deleteFuncionario(3)">🗑️ Excluir</button>
-                </div>
-            </div>
         </div>
     </div>
-
     <div id="modal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h2>Novo Funcionário</h2>
                 <button class="btn-close" onclick="closeModal()">×</button>
             </div>
+
             <form id="funcionarioForm">
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="nome">Nome Completo *</label>
-                        <input type="text" id="nome" required>
+                        <label for="first_name">Nome Completo *</label>
+                        <input type="text" id="first_name" name="first_name" required>
                     </div>
                     <div class="form-group">
-                        <label for="cpf">CPF *</label>
-                        <input type="text" id="cpf" required>
+                        <label for="cpf_cnpj">CPF *</label>
+                        <input type="text" id="cpf_cnpj" name="cpf_cnpj" required>
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="email">E-mail *</label>
-                        <input type="email" id="email" required>
+                        <input type="email" id="email" name="email" required>
                     </div>
                     <div class="form-group">
                         <label for="telefone">Telefone *</label>
-                        <input type="tel" id="telefone" required>
+                        <input type="tel" id="telefone" name="telefone" required>
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="cargo">Cargo *</label>
-                        <input type="text" id="cargo" required>
+                        <input type="text" id="cargo" name="cargo" required>
                     </div>
                     <div class="form-group">
                         <label for="especialidade">Especialidade</label>
-                        <input type="text" id="especialidade">
+                        <input type="text" id="especialidade" name="especialidade">
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="salario">Salário</label>
-                        <input type="number" id="salario" step="0.01">
+                        <input type="number" id="salario" name="salario" step="0.01">
                     </div>
                     <div class="form-group">
                         <label for="data_admissao">Data de Admissão</label>
-                        <input type="date" id="data_admissao">
+                        <input type="date" id="data_admissao" name="data_admissao">
                     </div>
                 </div>
 
-                <div class="form-group full-width">
-                    <label for="ativo">Status</label>
-                    <select id="ativo">
-                        <option value="S">Ativo</option>
-                        <option value="N">Inativo</option>
-                    </select>
+                <!-- Campos adicionais obrigatórios pelo serializer -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username">Usuário *</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha *</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
                 </div>
 
-                <button type="submit" class="btn-submit">Salvar Funcionário</button>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="logradouro">Logradouro</label>
+                        <input type="text" id="logradouro" name="logradouro">
+                    </div>
+                    <div class="form-group">
+                        <label for="cep">CEP</label>
+                        <input type="text" id="cep" name="cep">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" name="cidade">
+                    </div>
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado" required>
+                            <option value="">Selecione o estado</option>
+                            <option value="AC">Acre</option>
+                            <option value="AL">Alagoas</option>
+                            <option value="AP">Amapá</option>
+                            <option value="AM">Amazonas</option>
+                            <option value="BA">Bahia</option>
+                            <option value="CE">Ceará</option>
+                            <option value="DF">Distrito Federal</option>
+                            <option value="ES">Espírito Santo</option>
+                            <option value="GO">Goiás</option>
+                            <option value="MA">Maranhão</option>
+                            <option value="MT">Mato Grosso</option>
+                            <option value="MS">Mato Grosso do Sul</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="PA">Pará</option>
+                            <option value="PB">Paraíba</option>
+                            <option value="PR">Paraná</option>
+                            <option value="PE">Pernambuco</option>
+                            <option value="PI">Piauí</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="RN">Rio Grande do Norte</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <option value="RO">Rondônia</option>
+                            <option value="RR">Roraima</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="SP">São Paulo</option>
+                            <option value="SE">Sergipe</option>
+                            <option value="TO">Tocantins</option>
+                        </select>
+                    </div>
+
+
+                    <button type="submit" class="btn-submit">Salvar Funcionário</button>
             </form>
         </div>
     </div>
@@ -675,22 +613,98 @@
 
         }
 
-        function editFuncionario(id) {
-            alert(`Editando funcionário ID: ${id}`);
-            openModal();
-        }
-
-        function deleteFuncionario(id) {
-            if (confirm('Deseja realmente excluir este funcionário?')) {
-                alert(`Funcionário ID ${id} excluído!`);
-            }
-        }
-
-        document.getElementById('funcionarioForm').addEventListener('submit', function (e) {
+        document.getElementById('funcionarioForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            alert('Funcionário cadastrado com sucesso!');
-            closeModal();
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            const token = sessionStorage.getItem("token")
+            try {
+                const response = await fetch(`{$BASE_URL}/api/funcionario/create/`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`,
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    alert("Erro ao cadastrar: " + JSON.stringify(error));
+                } else {
+                    const result = await response.json();
+                    alert("Funcionário cadastrado com sucesso: " + result.nome);
+                    closeModal();
+                }
+            } catch (err) {
+                console.error("Erro na requisição:", err);
+                alert("Erro de conexão com o servidor.");
+            }
         });
+
+        const carregarFuncionarios = async ()=>{
+            const token = sessionStorage.getItem("token");
+            if (!token) { 
+                window.location.href="login.html" 
+            }
+            let response = await fetch(
+                `${API_BASE_URL}/api/funcionario/list/`,
+                { method: "GET", 
+                headers: { 
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                } 
+            })
+            response = await response.json()
+            exibirFuncionarios(response)
+        }
+        carregarFuncionarios()
+        function exibirFuncionarios(f){
+            let listaCards = document.getElementById("lista-cards")
+            for (const i in f) {
+                listaCards.innerHTML += `
+                <div class="func-card">
+                <div class="func-header">
+                    <div style="display: flex; align-items: center;">
+                        <div class="func-avatar">CS</div>
+                        <div class="func-info">
+                            <div class="func-name">${f[i].nome}</div>
+                            <div class="func-cargo">${f[i].cargo}</div>
+                            <div class="func-especialidade">${f[i].especialidade}</div>
+                        </div>
+                    </div>
+                    <span class="status-badge status-ativo">ATIVO</span>
+                </div>
+                <div class="func-details">
+                    <div class="detail-row">
+                        <span class="detail-label">CPF:</span>
+                        <span class="detail-value">${f[i].cpf_cnpj}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">${f[i].email}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Salário:</span>
+                        <span class="detail-value">R$ ${f[i].salario}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Admissão:</span>
+                        <span class="detail-value">${f[i].admissao}</span>
+                    </div>
+                </div>
+                <div class="func-actions">
+                    <button class="btn-action btn-edit" onclick="editFuncionario(1)">✏️ Editar</button>
+                    <button class="btn-action btn-delete" onclick="deleteFuncionario(1)">🗑️ Excluir</button>
+                </div>
+            </div>
+                
+                `
+            }
+            
+        }
+        
 
 
     </script>

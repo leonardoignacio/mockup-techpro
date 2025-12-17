@@ -382,6 +382,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="header">
         <div class="logo-header">
@@ -390,13 +391,13 @@
             </div>
             <div class="brand-name">IATech<span>pro</span></div>
         </div>
-        <a href="#" class="btn-back" onclick="goBack()">← Voltar ao Dashboard</a>
+        <a href="#" class="btn-back" onclick="goBack()"> Voltar ao Dashboard</a>
     </div>
 
     <div class="container">
         <div class="page-header">
             <h1>👥 Gestão de Clientes</h1>
-            <button class="btn-novo" onclick="openModal()">+ Novo Cliente</button>
+            <button class="btn-novo" onclick="openModal()">Novo Cliente</button>
         </div>
 
         <div class="search-bar">
@@ -538,6 +539,18 @@
                         </select>
                     </div>
                 </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="empresa">Empresa *</label>
+                        <input type="text" id="empresa" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="setor">Setor *</label>
+                        <input type="text" id="setor" required>
+                    </div>
+                </div>
+
+
 
                 <button type="submit" class="btn-submit">Salvar Cliente</button>
             </form>
@@ -569,20 +582,60 @@
             }
         }
 
-        document.getElementById('clienteForm').addEventListener('submit', function (e) {
+        document.getElementById('clienteForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            alert('Cliente cadastrado com sucesso!');
-            closeModal();
+
+            const empresaVal = (document.getElementById('empresa')?.value || "").trim();
+            const setorVal = (document.getElementById('setor')?.value || "").trim();
+
+            if (!empresaVal || !setorVal) {
+                alert("Preencha Empresa e Setor (campos obrigatórios).");
+                return;
+            }
+
+            const data = {
+                username: document.getElementById('cpf_cnpj').value.trim(),
+                password: "123456",
+                email: document.getElementById('email').value.trim(),
+                first_name: document.getElementById('nome').value.trim(),
+                last_name: "",
+                cpf_cnpj: document.getElementById('cpf_cnpj').value.trim(),
+                telefone: document.getElementById('telefone').value.trim(),
+                logradouro: document.getElementById('endereco').value.trim(),
+                cep: document.getElementById('cep').value.trim(),
+                cidade: document.getElementById('cidade').value.trim(),
+                estado: document.getElementById('estado').value,
+                empresa: empresaVal,
+                setor: setorVal,
+                ativo: document.getElementById('ativo').value
+            };
+
+            // Debug rápido
+            console.log("Payload de cadastro:", data);
+
+            try {
+                const response = await fetch("http://localhost:8000/api/cliente/create/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                const resultBody = await response.text(); // captura texto bruto (útil em erro 400)
+                if (!response.ok) {
+                    console.error("Erro:", resultBody);
+                    alert("Erro ao cadastrar cliente: " + resultBody);
+                    return;
+                }
+
+                const result = JSON.parse(resultBody);
+                alert("Cliente cadastrado com sucesso: " + result.first_name);
+                closeModal();
+                carregarClientes();
+            } catch (err) {
+                console.error("Erro na requisição:", err);
+                alert("Erro de conexão com o servidor.");
+            }
         });
-
-        document.getElementById('searchInput').addEventListener('input', function (e) {
-            console.log('Buscando:', e.target.value);
-        });
-
-
-    
-       
-
 
     </script>
 </body>

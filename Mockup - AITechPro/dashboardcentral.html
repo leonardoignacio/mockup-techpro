@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IATechPro - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2f4a 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+      /* Novo estilo para a imagem da logo */
+.logo-image {
+    width: 40px; /* Mantém a largura do logo-small */
+    height: 40px; /* Mantém a altura do logo-small */
+    border-radius: 50%; /* Mantém o formato circular, se desejar */
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+    border: 2px solid #00a8e8; /* Mantém a borda (opcional) */
+    padding: 2px; /* Espaçamento interno (opcional, para a borda aparecer melhor) */
+    background-color: #fff; /* Fundo branco para logos transparentes (opcional) */
+}
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand-name span {
+            color: #00a8e8;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name {
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            padding: 8px 16px;
+            background: rgba(255, 59, 48, 0.2);
+            border: 1px solid rgba(255, 59, 48, 0.5);
+            border-radius: 6px;
+            color: #ff3b30;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 59, 48, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .welcome-section {
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #a0a0a0;
+            font-size: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #00a8e8;
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00a8e8;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+
+        .menu-section {
+            margin-bottom: 30px;
+        }
+
+        .menu-section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #00a8e8;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #fff;
+            display: block;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 168, 232, 0.1);
+            border-color: #00a8e8;
+            box-shadow: 0 8px 25px rgba(0, 168, 232, 0.3);
+        }
+
+        .menu-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .menu-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .menu-description {
+            font-size: 14px;
+            color: #a0a0a0;
+            line-height: 1.5;
+        }
+
+        .ai-assistant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0077b6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 168, 232, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .ai-assistant:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+ 
+    <div class="header">
+        <div class="logo-header">
+            <img src="image/imagem.png" alt="Logo IATechPro" class="logo-image">
+            <div class="brand-name">IATech<span>pro</span></div>
+        </div>
+        <div class="user-info">
+            <span class="user-name">👤 Administrador</span>
+            <!-- BOTÃO DE SAIR -->
+        <a href="paginalogin.html" class="btn-logout" onclick="logout()">Sair</a>
+
+          <!-- <button class="btn-logout" onclick="logout()" >Sair</button> -->
+
+
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Dashboard Central</h1>
+            <p>Gerencie todas as operações do sistema de ordem de serviço</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-value">24</div>
+                <div class="stat-label">Ordens Abertas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value">156</div>
+                <div class="stat-label">Ordens Concluídas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value">48</div>
+                <div class="stat-label">Clientes Ativos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚙️</div>
+                <div class="stat-icon">🤖</div>
+                <div class="stat-value">89%</div>
+                <div class="stat-label">Satisfação IA</div>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2>🔧 Módulos do Sistema</h2>
+            <div class="menu-grid">
+                <a href="gestaoclientes.html" class="menu-card">
+                    <span class="menu-icon">👥</span>
+                    <div class="menu-title">Clientes</div>
+                    <div class="menu-description">Gerenciar cadastro de clientes, dados de contato e histórico de atendimento</div>
+                </a>
+
+                <a href="gestaofuncionarios.html" class="menu-card">
+                    <span class="menu-icon">👨‍🔧</span>
+                    <div class="menu-title">Funcionários</div>
+                    <div class="menu-description">Controle de técnicos, especialidades, salários e disponibilidade</div>
+                </a>
+
+                <a href="gestaoequipamentos.html" class="menu-card">
+                    <span class="menu-icon">💻</span>
+                    <div class="menu-title">Equipamentos</div>
+                    <div class="menu-description">Cadastro de equipamentos, modelos, números de série e patrimônio</div>
+                </a>
+
+                <a href="ordemdeservico.html" class="menu-card">
+                    <span class="menu-icon">📝</span>
+                    <div class="menu-title">Ordens de Serviço</div>
+                    <div class="menu-description">Criar e gerenciar OS, diagnósticos, status e valores de serviço</div>
+                </a>
+
+                <a href="assistentevirtualIA.html" class="menu-card">
+                    <span class="menu-icon">🤖</span>
+                    <div class="menu-title">Assistente Virtual IA</div>
+                    <div class="menu-description">Interações com IA, análise de satisfação e resoluções automáticas</div>
+                </a>
+
+                <a href="relatorios.html" class="menu-card">
+                    <span class="menu-icon">📊</span>
+                    <div class="menu-title">Relatórios</div>
+                    <div class="menu-description">Análises, métricas de desempenho e relatórios gerenciais</div>
+
+                    
+
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-assistant" onclick="openAI()" title="Assistente Virtual IA">
+        🤖
+    </div>
+
+    <script>
+        function navigateTo(module) {
+            event.preventDefault();
+            alert(`Navegando para módulo: ${module.toUpperCase()}`);
+            // Aqui você implementaria a navegação real
+        }
+
+        function openAI() {
+            alert('Assistente Virtual IA iniciado!\nComo posso ajudá-lo hoje?');
+            // Aqui você implementaria a abertura do chat da IA
+        }
+
+        function logout() {
+            if(confirm('Deseja realmente sair do sistema?')) {
+                alert('Logout realizado com sucesso!');
+                // Redirecionar para login
+            }
+        }
+
+
+        /**
+ * Função de Logout
+ * Redireciona para a página de login, encerrando a navegação no sistema.
+ * Assumimos que a página de login se chama 'login.html'.
+ */
+function logout() {
+    // Em uma aplicação real, aqui seria o local ideal para limpar tokens
+    // de sessão ou credenciais de autenticação.
+    window.location.href = "login.html";
+}
+        
+    </script>
+</body>
+</html>
